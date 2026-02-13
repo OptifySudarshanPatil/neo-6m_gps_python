@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-6M GPS Receiver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📍 NEO-6M GPS Receiver</h1>
+            <p class="subtitle">Real-time GPS Location Tracking</p>
+        </header>
+
+        <div class="content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="section">
+                    <h2>Connection Control</h2>
+                    
+                    <div class="port-selector">
+                        <label for="portSelect">Select Serial Port:</label>
+                        <select id="portSelect">
+                            <option value="">Loading ports...</option>
+                        </select>
+                        <button id="refreshBtn" class="btn btn-secondary">🔄 Refresh</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="connectBtn" class="btn btn-primary">🔌 Connect</button>
+                        <button id="disconnectBtn" class="btn btn-danger" disabled>❌ Disconnect</button>
+                    </div>
+
+                    <div id="statusMsg" class="status-message"></div>
+                </div>
+            </div>
+
+            <!-- Metadata Display -->
+            <div class="metadata-container">
+                <!-- Position Data -->
+                <div class="metadata-section">
+                    <h3>📍 Position Data</h3>
+                    <div class="metadata-grid">
+                        <div class="metadata-item">
+                            <label>Latitude</label>
+                            <div class="value" id="lat">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Lat Direction</label>
+                            <div class="value" id="lat_dir">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Longitude</label>
+                            <div class="value" id="lon">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Lon Direction</label>
+                            <div class="value" id="lon_dir">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Altitude</label>
+                            <div class="value" id="alt">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Geoid Separation</label>
+                            <div class="value" id="geoisep">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Data -->
+                <div class="metadata-section">
+                    <h3>⏰ Time Data</h3>
+                    <div class="metadata-grid">
+                        <div class="metadata-item">
+                            <label>UTC Time</label>
+                            <div class="value" id="time">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>UTC Date</label>
+                            <div class="value" id="date">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Last Update</label>
+                            <div class="value" id="lastupdate">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Age GPS Data</label>
+                            <div class="value" id="agegps">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Velocity Data -->
+                <div class="metadata-section">
+                    <h3>🚀 Velocity Data</h3>
+                    <div class="metadata-grid">
+                        <div class="metadata-item">
+                            <label>Speed (Knots)</label>
+                            <div class="value" id="speedkt">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Speed (km/h)</label>
+                            <div class="value" id="speedkmh">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Course True</label>
+                            <div class="value" id="coursetrue">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Course Magnetic</label>
+                            <div class="value" id="coursemag">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Magnetic Variation</label>
+                            <div class="value" id="magvar">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signal Quality -->
+                <div class="metadata-section">
+                    <h3>📊 Signal Quality</h3>
+                    <div class="metadata-grid">
+                        <div class="metadata-item">
+                            <label>Fix Quality</label>
+                            <div class="value" id="fixqual">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Fix Type</label>
+                            <div class="value" id="fixtype">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Satellites</label>
+                            <div class="value" id="satellites">0</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Satellites in View</label>
+                            <div class="value" id="satinview">0</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>HDOP</label>
+                            <div class="value" id="hdop">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>VDOP</label>
+                            <div class="value" id="vdop">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>PDOP</label>
+                            <div class="value" id="pdop">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Latitude Error</label>
+                            <div class="value" id="laterr">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Longitude Error</label>
+                            <div class="value" id="lonerr">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Altitude Error</label>
+                            <div class="value" id="alterr">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fix Information -->
+                <div class="metadata-section">
+                    <h3>✓ Fix Information</h3>
+                    <div class="metadata-grid">
+                        <div class="metadata-item">
+                            <label>Connection Status</label>
+                            <div class="value">
+                                <span id="status" class="badge badge-disconnected">Disconnected</span>
+                            </div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Status Message</label>
+                            <div class="value" id="statusmsg">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Selection Mode</label>
+                            <div class="value" id="selmode">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Mode Indicator</label>
+                            <div class="value" id="modeindicator">--</div>
+                        </div>
+                        <div class="metadata-item">
+                            <label>Ref Station ID</label>
+                            <div class="value" id="refstationid">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Satellite Data -->
+                <div class="metadata-section">
+                    <h3>🛰️ Satellite Data</h3>
+                    <div class="metadata-grid">
+                        <div class="metadata-item">
+                            <label>Satellite IDs in Use</label>
+                            <div class="value" id="satids">--</div>
+                        </div>
+                    </div>
+                    <div id="satelliteTable" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
